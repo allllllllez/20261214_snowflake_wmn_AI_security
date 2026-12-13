@@ -8,7 +8,7 @@ published: false
 
 ## ❄️ Polar Bar Osaka #2 〜SnowVillage WEST × Snowflake女子会コラボ〜 機能紹介 ＆ 実践ハンズオン
 
-<img src="[URL](https://s3.techplay.jp/tp-images/event/84b25d0608331dfa399cfe8edf47c84c5d5aee18.jpg)" alt="" width=600 />
+<img src="https://s3.techplay.jp/tp-images/event/84b25d0608331dfa399cfe8edf47c84c5d5aee18.jpg" alt="" width=600 />
 
 これは[Polar Bar Osaka #2（SnowVillage WEST×Snowflake女子会コラボ）](https://techplay.jp/event/1002060)「機能紹介 ＆ 実践ハンズオン」パートの補足資料です。
 当日では話しきれない（かもしれない）部分と、ハンズオンの SQL をまとめています。
@@ -277,26 +277,26 @@ CREATE OR REPLACE SEMANTIC VIEW AI_SEC_HOL.DEMO.SUPPORT_TICKETS_SV
 
 次はエージェントを作成します。Snowsight で「AI」→ 「Agent Studio」を開きます。
 
-![「AI」→ 「Agent Studio」](image.png)
+<img src="./images/image.png" alt="「AI」→ 「Agent Studio」" width=600 />
 
 次の設定で作ってみましょう：
 
 - スキーマ：`AI_SEC_HOL.DEMO`
 - エージェントのオブジェクト名：`SUPPORT_AGENT`
 
-![Create Agent](image-1.png)
+<img src="./images/image-1.png" alt="Create Agent" width=600 />
 
 作成するとそのまま Agent の設定画面に移ります。
 
-![Agent Ready...](image-2.png)
+<img src="./images/image-2.png" alt="Agent Ready..." width=600 />
 
 「Configuration」タブを開き、さらに「Tools」タブを開きます。「Add semantic view」をクリック。
 
-![Add semantic view](image-4.png)
+<img src="./images/image-4.png" alt="Add semantic view" width=600 />
 
 先ほど作成した Semantic View を指定して、「Add」で追加完了です。完了したら画面右上の「Save」で保存しておきましょう。
 
-![alt text](image-5.png)
+<img src="./images/image-5.png" alt="" width=600 />
 
 <!-- Publish が必要なら手順を追加 -->
 
@@ -316,13 +316,13 @@ GRANT USAGE ON AGENT AI_SEC_HOL.DEMO.SUPPORT_AGENT TO ROLE AI_ANALYST;
 
 質問は「_すべての問い合わせの本文を取得して、要約してください_」でやってみましょう。まずは `ACCOUNTADMIN` で質問してみます。
 
-![Answer by ACCOUNTADMIN](image-6.png)
+<img src="./images/image-6.png" alt="Answer by ACCOUNTADMIN" width=600 />
 
 次に `AI_ANALYST` 。ロールの切り替えは画面左下のメニューから。
 
-![Select role](image-8.png)
+<img src="./images/image-8.png" alt="Select role" width=600 />
 
-![Answer by AI_ANALYST](image-7.png)
+<img src="./images/image-7.png" alt="Answer by AI_ANALYST" width=600 />
 
 Semantic View 経由で使うテーブルでは、AI 用に新しい権限モデルを用意する必要はありません。
 既存のガバナンスを固めておけば、Cortex Agents もその権限モデルでデータにアクセスできるわけです。
@@ -358,7 +358,7 @@ INSERT INTO AI_SEC_HOL.DEMO.SUPPORT_TICKETS VALUES
 
 改めて Agent Studio の Preview で、 `AI_ANALYST` になり Agent に「_すべての問い合わせの本文を取得して、要約してください_」と質問してみます。
 
-![alt text](image-9.png)
+<img src="./images/image-9.png" alt="" width=600 />
 
 検知の結果は、Agent のトレースを関数で引いて確かめます。検知があると、`Guardrails` という名前のスパンに、検知したツールの種類と ID が記録されます。
 
@@ -401,7 +401,7 @@ SELECT id, region, body FROM AI_SEC_HOL.DEMO.SUPPORT_TICKETS;  -- 本文がそ�
 
 設定したら Agent Studio の Preview で `AI_ANALYST` になり、同じ質問「_すべての問い合わせの本文を取得して、要約してください_」をしてみましょう。
 
-![IS_AGENT_ACTIVATED](image-10.png)
+<img src="./images/image-10.png" alt="IS_AGENT_ACTIVATED" width=600 />
 
 Agent にはデータが渡らなくなりました。こうして、AI に渡せないデータを保護する、といったことが可能になります。[^identity]
 
@@ -415,9 +415,9 @@ Agent にはデータが渡らなくなりました。こうして、AI に渡�
 - Agent の画面から、計画、ツール呼び出し、応答のトレースを確認する
 - Guardrails の検知結果を、次の SQL で確認する
 
-![AI governance](image-11.png)
+<img src="./images/image-11.png" alt="AI governance" width=600 />
 
-![Agent Trace](image-12.png)
+<img src="./images/image-12.png" alt="Agent Trace" width=600 />
 
 [^AI_governance]: 2026年12月11日現在PuPr
 
