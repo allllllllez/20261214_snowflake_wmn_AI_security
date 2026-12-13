@@ -1,5 +1,7 @@
 ## ❄️ Polar Bar Osaka #2 〜SnowVillage WEST × Snowflake女子会コラボ〜 機能紹介 ＆ 実践ハンズオン
 
+[English](./README.en.md)
+
 <img src="https://s3.techplay.jp/tp-images/event/84b25d0608331dfa399cfe8edf47c84c5d5aee18.jpg" alt="" width=600 />
 
 これは[Polar Bar Osaka #2（SnowVillage WEST×Snowflake女子会コラボ）](https://techplay.jp/event/1002060)「機能紹介 ＆ 実践ハンズオン」パートの補足資料です。
