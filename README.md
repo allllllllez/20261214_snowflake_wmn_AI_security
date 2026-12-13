@@ -1,11 +1,3 @@
----
-title: "Snowflake の AI 機能を安全に使うためのハンズオン（Polar Bar Osaka #2 補足資料）"
-emoji: "🐻‍❄️"
-type: "tech"
-topics: ["snowflake", "coco", "cortex", "security", "ai"]
-published: false
----
-
 ## ❄️ Polar Bar Osaka #2 〜SnowVillage WEST × Snowflake女子会コラボ〜 機能紹介 ＆ 実践ハンズオン
 
 <img src="https://s3.techplay.jp/tp-images/event/84b25d0608331dfa399cfe8edf47c84c5d5aee18.jpg" alt="" width=600 />
@@ -28,7 +20,7 @@ AI 機能はとても便利ですが、手放し状態で開放していると�
 | エージェントアプリ | **Snowflake CoWork** | ビジネスユーザーが自然言語による対話でインサイトを得られるエージェントアプリ |
 | エージェント | **Cortex Agents** | Analyst、Search、コード実行などのツールを組み合わせて動作する、アプリへの組み込みが可能なエージェント |
 | AI SQL | **Cortex AI Functions**（AI_COMPLETE、AI_AGG、AI_SUMMARIZE_AGG、AI_REDACT など） | SQLからLLMを呼び出す |
-| 外部連携 | **Snowflake-managed MCP server** | Snowflake 上でをMCサーバを公開。Analyst、Search、Agents、SQL実行を提供 |
+| 外部連携 | **Snowflake-managed MCP server** | Snowflake 上で MCP サーバを公開。Analyst、Search、Agents、SQL実行を提供 |
 | 非構造化データの検索 | **Cortex Search** | ベクトル検索とキーワード検索を組み合わせたハイブリッド検索 |
 | 構造化データへの問い合わせ | **Cortex Analyst** と **Semantic View** | 自然言語からSQLを生成。生成に必要なビジネス用語や指標の定義・計算ルールを Semantic View で管理 |
 | ドキュメント処理 | **AI_PARSE_DOCUMENT**、**AI_EXTRACT** | ドキュメントからテキストとレイアウトを取り出す（AI_PARSE_DOCUMENT）。ファイルや文字列から指定した情報を抽出（AI_EXTRACT） |
@@ -98,7 +90,7 @@ flowchart LR
     ME["実行ユーザー<br/>CURRENT_USER()"]
 
     subgraph ACCOUNT["Snowflake アカウント"]
-        PARAM["アカウントパラメータ<br/>CORTEX_ENABLED_CROSS_REGION = 'AWS_JP'<br/>推論の処理先：東京、大阪"]
+        PARAM["アカウントパラメータ<br/>CORTEX_ENABLED_CROSS_REGION = 'ANY_REGION'<br/>推論の処理先：あらゆるリージョン"]
         WH["ウェアハウス HOL_WH<br/>XSMALL / AUTO_SUSPEND = 60"]
         subgraph DB["データベース AI_SEC_HOL"]
             SCH["スキーマ DEMO"]
@@ -221,7 +213,7 @@ SELECT AI_COMPLETE(
 FROM AI_SEC_HOL.DEMO.SUPPORT_TICKETS;
 ```
 
-注意点として、AI_REDACT による検出はあくまで best-effort で動作します。全ての PII を確実に検出できるではないので過信は禁物、出力の確認は必要です。
+注意点として、AI_REDACT による検出はあくまで best-effort で動作します。全ての PII を確実に検出できるわけではないので過信は禁物、出力の確認は必要です。
 
 ## Lab 4：AI にも行アクセスポリシーが効く
 
